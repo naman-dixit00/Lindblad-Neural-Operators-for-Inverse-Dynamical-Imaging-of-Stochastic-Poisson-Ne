@@ -3,7 +3,7 @@ from setuptools import setup, find_packages
 setup(
     name="lno_ion_transport",
     version="0.1.0",
-    author="Yuánlǐ AI Research Laboratory",
+    author="Naman Dixit",
     description="Lindblad Neural Operators for Nanoscale Imaging of Dissipative Ion Transport in Neuronal Systems",
     packages=find_packages(),
     python_requires=">=3.9",

@@ -1,5 +1,5 @@
 """
-LNO-IonTransport Production Pipeline: Physical Invariants & Operator Convergence Metrics
+Evaluation metrics: relative L2 error and rollout error.
 """
 
 import torch

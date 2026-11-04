@@ -1,6 +1,5 @@
 """
-
-LNO-IonTransport Production Pipeline: Spectral Operator Energy Field Profiler
+Spectral analysis of predicted vs ground-truth fields.
 """
 
 import torch
@@ -37,7 +36,7 @@ class SpectralAnalyzer:
         spec_b = torch.mean(self.fft_spectrum(field_b), dim=0)
         return spec_a.detach().cpu(), spec_b.detach().cpu()
 
-    def plot_spectra(self, spec_a, spec_b, label_a="Baseline FNO", label_b="Yuánlǐ LNO"):
+    def plot_spectra(self, spec_a, spec_b, label_a="Baseline FNO", label_b="LNO"):
         plt.figure(figsize=(8, 4))
         plt.plot(spec_a.numpy(), label=label_a, color='#7F7F7F', alpha=0.6, linestyle='--')
         plt.plot(spec_b.numpy(), label=label_b, color='#B8860B', linewidth=1.5) # Premium gold/amber touch

@@ -1,9 +1,9 @@
 """
-Yuánlǐ AI Research Laboratory
-LNO-IonTransport Production Pipeline: Master Lindblad Neural Operator Framework
+Lindblad Neural Operator (LNO) model.
 
-Combines spatial Fourier spectral transformations with non-unitary open-system 
-Lindblad dissipation layers to optimize stable, thermodynamically valid predictions.
+Interleaves spectral convolutions, pointwise convolutions, and
+dissipative evolution layers; also outputs an instability map
+and per-layer spectral energy diagnostics.
 """
 
 import torch
@@ -45,8 +45,7 @@ class LindbladNeuralOperator(BaseOperator):
             nn.Linear(128, 1)
         )
         
-        # 5. Non-Equilibrium Inverse Dynamical Imaging Diagnostic Functional Head
-        # Directly reconstructs unobserved systemic breakdown / instability regions fields
+        # 5. Auxiliary head predicting a per-position instability map
         self.instability_head = nn.Sequential(
             nn.Conv1d(width, width, 1),
             nn.GELU(),
@@ -113,7 +112,7 @@ class LindbladNeuralOperator(BaseOperator):
 
     def compute_thermodynamic_entropy_loss(self, prediction: torch.Tensor) -> torch.Tensor:
         """
-        Calculates global unified distribution Shannon entropy constraints penalization boundaries.
+        Returns the negative mean Shannon entropy of softmax(prediction).
         """
         eps = 1e-8
         prob_distribution = F.softmax(prediction, dim=-1)
@@ -133,7 +132,7 @@ class LindbladNeuralOperator(BaseOperator):
 
     def get_dissipative_coefficient_norm(self) -> torch.Tensor:
         """
-        Tracks aggregate internal jump components regularizer weights variables profile data layers.
+        Returns the L1 norm of all DissipativeEvolutionLayer jump matrices.
         """
         total_decay_norm = 0.0
         for module in self.modules():

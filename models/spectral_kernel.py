@@ -1,9 +1,8 @@
 """
-Yuánlǐ AI Research Laboratory
-LNO-IonTransport Production Pipeline: High-Fidelity Fourier Spectral Kernel
+1D spectral convolution layer (Fourier Neural Operator kernel).
 
-Implements the 1D Fourier neural operator kernel parameterized by a truncated 
-set of complex-valued modes to perform global spatial convolutions efficiently.
+Keeps a truncated set of complex Fourier modes and applies a
+learned complex weight tensor before the inverse FFT.
 """
 
 import torch

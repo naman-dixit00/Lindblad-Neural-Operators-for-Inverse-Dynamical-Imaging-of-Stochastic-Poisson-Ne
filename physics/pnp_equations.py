@@ -1,8 +1,8 @@
-"""
-LNO-IonTransport Production Pipeline: Stochastic Poisson–Nernst–Planck System
+r"""
+Stochastic Poisson-Nernst-Planck solver.
 
-Governs the non-equilibrium electrodiffusive transport of ions, ionic transport,
-thermal coupling, stochastic fluctuations, and dissipative transport evolution.
+SOR-based Poisson solve plus drift-diffusion transport step
+with additive stochastic noise.
 """
 
 import numpy as np

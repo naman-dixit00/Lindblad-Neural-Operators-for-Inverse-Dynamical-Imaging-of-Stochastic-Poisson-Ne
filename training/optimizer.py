@@ -1,13 +1,12 @@
 """
-LNO-IonTransport Production Pipeline: Optimizer Builder
+Optimizer factory function.
 """
 
 import torch
 
 def build_optimizer(model: torch.nn.Module, config: dict) -> torch.optim.Optimizer:
     """
-    Parses structural hyperparameters from configuration matrix 
-    and returns optimized execution engines.
+    Builds the optimizer from config['training'] settings.
     """
     train_cfg = config.get("training", {})
     optimizer_name = train_cfg.get("optimizer", "adamw").lower()

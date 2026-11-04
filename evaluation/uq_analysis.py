@@ -1,5 +1,5 @@
 """
-LNO-IonTransport Production Pipeline: Monte Carlo Dropout Uncertainty Quantification (UQ)
+Uncertainty-quantification analysis for LNO rollouts.
 """
 
 import torch

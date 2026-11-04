@@ -1,5 +1,5 @@
 """
-LNO-IonTransport Production Pipeline: Physics-Informed Operator Training Loop Engine
+Training loop for the Lindblad Neural Operator.
 """
 
 import torch

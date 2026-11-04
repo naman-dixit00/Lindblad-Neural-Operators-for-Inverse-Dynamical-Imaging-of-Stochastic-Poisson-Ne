@@ -1,5 +1,5 @@
 """
-LNO-IonTransport Production Pipeline: Physics-Informed & Dissipative Loss Functions
+Physics-informed and reconstruction loss functions for LNO training.
 """
 
 import torch
@@ -63,8 +63,7 @@ class TotalLNOLoss(nn.Module):
 
     def forward(self, *args, **kwargs):
         """
-        Universal Keyword & Positional Argument Resolver for seamless trainer integration.
-        Maps names dynamically to prevent pipeline interface breakage.
+        Accepts keyword and positional args so the trainer can pass fields under different names.
         """
         # 1. Resolve Multi-Channel Input Tensor if available
         inputs = kwargs.get('inputs', kwargs.get('x', kwargs.get('batch_x', kwargs.get('input', None))))

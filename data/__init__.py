@@ -1,5 +1,5 @@
 """
-LNO-IonTransport Production Pipeline: Data Module Initialization
+Data package for ion-transport datasets.
 """
 from .pnp_simulator import PhysicsOperatorSimulator
 from .dataset_loader import IonTransportDataset

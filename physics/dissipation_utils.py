@@ -1,7 +1,8 @@
-"""
-LNO-IonTransport Production Pipeline: Dissipation & Geometric Utilities
+r"""
+Dissipation and transport utility functions.
 
-Provides localized energy signatures, entropy production rates, and stability metrics.
+Computes dissipation energy density, transport energy, entropy
+production, and instability metrics for concentration/flux fields.
 """
 
 import numpy as np
@@ -15,14 +16,14 @@ def compute_gradient_dissipation(concentration: np.ndarray, dx: float, diffusion
     return dissipation
 
 def compute_transport_energy(concentration: np.ndarray, potential: np.ndarray) -> float:
-    """
+    r"""
     Computes Electrochemical Transport Energy: E = \int c(x) \phi(x) dx
     """
     energy = np.sum(concentration * potential)
     return float(energy)
 
 def compute_entropy_production(concentration: np.ndarray, flux: np.ndarray, dx: float) -> float:
-    """
+    r"""
     Computes Entropy Production Rate: \sigma = \int J \cdot \nabla \log(c) dx
     """
     eps = 1e-8
@@ -31,7 +32,7 @@ def compute_entropy_production(concentration: np.ndarray, flux: np.ndarray, dx: 
     return float(sigma)
 
 def compute_transport_instability(flux: np.ndarray, dx: float) -> np.ndarray:
-    """
+    r"""
     Computes Instability Metric: I(x) = | \nabla J |
     """
     instability = np.abs(np.gradient(flux, dx))

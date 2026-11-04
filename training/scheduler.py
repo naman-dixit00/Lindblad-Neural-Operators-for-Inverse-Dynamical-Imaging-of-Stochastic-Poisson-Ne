@@ -1,12 +1,12 @@
 """
-LNO-IonTransport Production Pipeline: Scheduler Builder
+Learning-rate scheduler factory function.
 """
 
 import torch
 
 def build_scheduler(optimizer: torch.optim.Optimizer, config: dict) -> torch.optim.lr_scheduler._LRScheduler:
     """
-    Configures continuous learning curves adjustments profiles.
+    Builds the LR scheduler from config['training'] settings.
     """
     train_cfg = config.get("training", {})
     scheduler_config = train_cfg.get("scheduler", "cosine")

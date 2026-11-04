@@ -1,5 +1,5 @@
 """
-LNO-IonTransport Production Pipeline: Long-Horizon Stability Analyzer
+Long-horizon stability analysis (trace error, min eigenvalue, R-norm).
 """
 
 import torch
@@ -15,7 +15,7 @@ class StabilityAnalyzer:
     def rollout(self, initial_state, phi, flux, noise, dissipation, gamma, steps=100):
         """
         Executes long-horizon autoregressive forecasting using the structured
-        6-parameter mapping signature required by the Yuánlǐ LNO core layers.
+        6-parameter mapping signature required by the LNO model.
         """
         self.model.eval()
         states = []

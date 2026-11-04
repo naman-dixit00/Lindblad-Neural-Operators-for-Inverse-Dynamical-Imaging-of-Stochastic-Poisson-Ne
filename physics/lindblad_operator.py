@@ -1,8 +1,8 @@
-"""
-LNO-IonTransport Production Pipeline: Lindblad Dissipative Generator
+r"""
+Simplified Lindblad-style dissipative operator.
 
-Formulates non-unitary master equation dynamics adapted for stochastic 
-electrodiffusive transport systems.
+Applies a toy Lindblad update with diagonal jump operators;
+only the real part of the generator is kept.
 """
 
 import numpy as np

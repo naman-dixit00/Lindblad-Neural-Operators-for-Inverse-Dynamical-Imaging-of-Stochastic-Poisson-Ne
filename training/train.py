@@ -1,5 +1,5 @@
 """
-LNO-IonTransport Production Pipeline: Master Training Execution Orchestrator
+Main training script for the Lindblad Neural Operator.
 """
 
 import os
@@ -19,10 +19,10 @@ def load_config(path: str = "config.yaml") -> dict:
         return yaml.safe_load(f)
 
 def main():
-    print("[+] Initializing Yuánlǐ AI LNO-IonTransport Training Orchestrator...")
+    print("[+] Starting LNO training...")
     config = load_config()
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    print(f"[+] Operational Compute Target Selected: Dedicated [{device.upper()}] Hardware Engine.")
+    print(f"[+] Using device: {device}")
 
     # Multi-regime processing paths alignment
     dataset_cfg = config.get("dataset", {})
@@ -88,7 +88,7 @@ def main():
     best_val_loss = float("inf")
     total_epochs = config["training"].get("epochs", 150)
 
-    print(f"[+] Training Convergence Cycle Triggered across {total_epochs} Scientific Iterations.\n")
+    print(f"[+] Training for {total_epochs} epochs.\n")
     for epoch in range(total_epochs):
         train_loss, logs = trainer.train_epoch(train_loader)
         val_loss = trainer.validate(val_loader)
@@ -101,22 +101,22 @@ def main():
                 scheduler.step()
 
         print("=" * 80)
-        print(f"Scientific Cycle: [{epoch + 1} / {total_epochs}]")
-        print(f"Aggregated Regularization Training Loss     : {train_loss:.6f}")
-        print(f"Aggregated Validation Tracking Loss         : {val_loss:.6f}")
-        print(f"Continuous Physical Component Metrics Logs  : {logs}")
+        print(f"Epoch [{epoch + 1} / {total_epochs}]")
+        print(f"Train loss     : {train_loss:.6f}")
+        print(f"Val loss       : {val_loss:.6f}")
+        print(f"Loss components: {logs}")
         print("=" * 80)
 
-        # Secure elite operator model instances checkpoint updates
+        # Save checkpoint when validation loss improves
         if val_loss < best_val_loss:
             best_val_loss = val_loss
             
             # Create results/checkpoints directory if it doesn't exist
             os.makedirs("results/checkpoints", exist_ok=True)
             torch.save(model.state_dict(), "results/checkpoints/best_lno.pt")
-            print(f"[+] Verification Invariant Met. Saved Elite Operator Invariant Checkpoint (Loss: {best_val_loss:.6f})")
+            print(f"[+] Saved checkpoint (val_loss={best_val_loss:.6f})")
 
-    print("\n[+] Yuánlǐ AI Training Suite Pipeline Completed Successfully.")
+    print("\n[+] Training complete.")
 
 if __name__ == "__main__":
     main()

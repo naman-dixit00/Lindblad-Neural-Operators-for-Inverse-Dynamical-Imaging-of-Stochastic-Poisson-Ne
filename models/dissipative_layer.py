@@ -1,9 +1,9 @@
-"""
-Yuánlǐ AI Research Laboratory
-LNO-IonTransport Production Pipeline: Dissipative Lindblad Evolution Layer
+r"""
+Dissipative evolution layer for the Lindblad Neural Operator.
 
-Enforces explicit open-system non-unitary operator transformations to restrict 
-latent state trajectories to authentic thermodynamic irreversible relaxation bounds.
+Applies a coherent 1D convolution, a Lindblad-style dissipative
+update D(x) = LxL^T - 0.5{L^T L, x} scaled by a gamma field,
+and a discrete Laplacian smoothing term.
 """
 
 import torch
@@ -74,8 +74,8 @@ class DissipativeEvolutionLayer(nn.Module):
 
     def compute_layer_entropy_penalty(self, x: torch.Tensor) -> torch.Tensor:
         """
-        Tracks physical continuous mathematical Shannon entropy minimization behavior:
-            S = - \sum p_i * log(p_i)
+        Returns the negative mean Shannon entropy of softmax(x);
+        usable as a penalty term. S = - \sum p_i * log(p_i)
         """
         eps = 1e-8
         prob_distribution = F.softmax(x, dim=-1)

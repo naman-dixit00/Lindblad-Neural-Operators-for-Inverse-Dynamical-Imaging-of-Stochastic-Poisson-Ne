@@ -1,9 +1,8 @@
 """
-Yuánlǐ AI Research Laboratory
-LNO-IonTransport Production Pipeline: Deep Koopman Linear Evolution Baseline
+Deep Koopman baseline.
 
-Implements a modern deep neural network architecture variant predicting dynamics 
-via linear latent space coordinates propagation mappings.
+MLP encoder -> learned linear transition matrix in latent
+space -> MLP decoder back to the state grid.
 """
 
 import torch

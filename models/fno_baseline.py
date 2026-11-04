@@ -1,9 +1,8 @@
 """
-Yuánlǐ AI Research Laboratory
-LNO-IonTransport Production Pipeline: Standard Fourier Neural Operator Baseline
+1D Fourier Neural Operator (FNO) baseline.
 
-Implements a standard conservative Fourier Neural Operator (FNO-1D) architecture 
-acting as our primary baseline target control system.
+Four spectral convolution layers with pointwise skip connections,
+used as the comparison baseline against the LNO model.
 """
 
 import torch

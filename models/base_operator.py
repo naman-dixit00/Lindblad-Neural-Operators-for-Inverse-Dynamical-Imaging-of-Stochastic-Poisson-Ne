@@ -1,9 +1,8 @@
-"""
-Yuánlǐ AI Research Laboratory
-LNO-IonTransport Production Pipeline: Base Neural Operator Abstract Class
+r"""
+Abstract base class for neural operator models.
 
-Defines the formal mathematical interface for neural operators mapping non-equilibrium 
-infinite-dimensional functional fields across Sobolev spaces G_theta : H^s -> H^s.
+Provides shared utilities: spectral energy (mean |rfft|^2) and the
+Frobenius norm of trainable parameters.
 """
 
 import torch

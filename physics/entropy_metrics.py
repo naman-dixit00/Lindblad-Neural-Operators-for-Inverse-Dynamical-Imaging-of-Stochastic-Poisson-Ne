@@ -1,7 +1,8 @@
 """
-LNO-IonTransport Production Pipeline: Thermodynamic Consistency Analyzer
+Thermodynamic consistency metrics.
 
-Tracks structural, spectral, and non-equilibrium free energy tracking systems.
+Shannon/spectral entropy, entropy rate, irreversibility score,
+free energy, and disorder indices over concentration fields.
 """
 
 import numpy as np

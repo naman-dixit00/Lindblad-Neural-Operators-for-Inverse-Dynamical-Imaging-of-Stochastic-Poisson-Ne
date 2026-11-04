@@ -1,6 +1,5 @@
 """
-Master Dataset Pipeline Execution Orchestrator.
-Generates structural regimes, processes distributions, handles splits and saves HDF5/NPY.
+Dataset generator for stochastic PNP ion-transport transitions.
 """
 
 import os
@@ -32,7 +31,7 @@ def main():
     all_entropy = []
     all_instability = []
     
-    print("=== Initiating Yuánlǐ AI High-Fidelity Physics Data Engine ===")
+    print("=== Generating PNP physics dataset ===")
     for regime_name, parameters in REGIMES.items():
         print(f"Running Environment Phase Execution: [{regime_name}]")
         for _ in range(trajectories_count):
